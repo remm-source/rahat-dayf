@@ -1,0 +1,9 @@
+{
+  "name": "rahat-dayf",
+  "private": true,
+  "type": "module",
+  "description": "موقع راحة ضيف مربوط بقاعدة Oracle على FreeSQL",
+  "dependencies": {
+    "oracledb": "^6.6.0"
+  }
+}
