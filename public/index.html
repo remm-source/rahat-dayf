@@ -905,7 +905,7 @@ function storeCard(s){
   const e=eta(s),n=reviewsOf(s.id).length,bt=bookable(s),from=bt.length?Math.min(...bt.map(k=>SERVICES[k][1])):0,cv=COVERS[s.id%COVERS.length];
   return `<div class="store" role="button" tabindex="0" data-a="open" data-v="${s.id}" aria-label="${esc(s.name)}">
     <div class="cover" style="--c1:var(${cv[0]});--c2:var(${cv[1]})"><svg viewBox="0 0 24 24" aria-hidden="true">${SV_ICON[mainSv(s)]||SV_ICON['الكل']}</svg>
-      ${s.plan!=='basic'?`<span class="badge tl ${s.plan==='gold'?'b-gold':'b-plan'}">${tr(PLANS[s.plan].name)}</span>`:''}<span class="badge tr ${crowd(s.load)[0]}">${crowd(s.load)[1]}</span></div>
+      ${s.plan!=='basic'?`<span class="badge tl ${s.plan==='gold'?'b-gold':'b-plan'}">${tr(PLANS[s.plan].name)}</span>`:''}</div>
     <div class="store-body"><h3>${esc(s.name)}</h3><p class="st-sub">${esc(s.area)} · ${esc(tr(s.city))}</p>
       <div class="meta"><span><span class="stars">★</span> <b>${n?avg(s.id).toFixed(1):t('new_')}</b></span>${e.dur!=='—'?`<span>${t('arrive')} <b>${e.dur}</b></span>`:''}${bt.length?`<span>${t('from_')} <b>${from}</b> ${t('cur')}</span>`:''}${hasMeals(s)?`<span>${t('has_meals')}</span>`:''}</div></div></div>`;
 }
