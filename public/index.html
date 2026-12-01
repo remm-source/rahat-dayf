@@ -284,6 +284,18 @@ main.guest{padding-block:24px 72px;display:grid;gap:18px}main.guest>*{min-width:
 .hero.pub h1 em{font-style:normal;color:var(--gold)}
 .hero.pub .lead{margin:0;color:#cfe3dc;max-width:52ch;font-size:clamp(.95rem,1.5vw,1.08rem)}
 .hero.pub .search{margin-top:6px}
+.hero.pub .cta{justify-self:start;margin-top:4px}
+.btn.xl{padding:13px 24px;font-size:1.02rem;border-radius:14px}
+.btn.glow{box-shadow:0 10px 28px -8px rgba(233,185,73,.7);position:relative;overflow:hidden}
+.btn.glow::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);animation:sweep 3.2s ease-in-out infinite}
+@keyframes sweep{60%,100%{transform:translateX(120%)}}
+.gold-strip{background:var(--gold);color:var(--on-gold);border-radius:16px;overflow:hidden;box-shadow:0 10px 24px -14px rgba(0,0,0,.35)}
+.gold-strip .track{display:flex;width:max-content;padding:12px 0;animation:marq 34s linear infinite;font-family:var(--f-head);font-weight:800;font-size:.98rem}
+.gold-strip .track span{display:inline-flex;align-items:center;gap:40px;padding-inline-end:40px;white-space:nowrap}
+.gold-strip .track span::after{content:"✦";opacity:.55}
+@keyframes marq{to{transform:translateX(50%)}}
+[dir=ltr] .gold-strip .track{animation-name:marqL}@keyframes marqL{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.gold-strip .track,.btn.glow::after{animation:none}}
 
 /* ---------- dashboard widgets ---------- */
 .welcome{position:relative;overflow:hidden;border-radius:20px;padding:22px;background:radial-gradient(120% 140% at 100% 0%,var(--brand2),var(--brand));color:#fff;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center}
@@ -825,8 +837,8 @@ function authView(inShell){
 
 
 /* ================= نصوص قائمة الزائر ================= */
-const LPT={ar:{m_svc:'الخدمات المتوفرة',m_all:'كل المحطات',m_all_s:'الأقرب لك أولاً',m_n:'{0} محطة'},
-  en:{m_svc:'Available services',m_all:'All stops',m_all_s:'Nearest first',m_n:'{0} stops'}};
+const LPT={ar:{start:'احجز محطتك الآن',marq:['مواقف حافلات','جلسات استراحة','وجبات جماعية','مصليات','دورات مياه','صيانة حافلات','غرف وشقق','تذكرة QR فورية','تقارير PDF و Excel'],m_svc:'الخدمات المتوفرة',m_all:'كل المحطات',m_all_s:'الأقرب لك أولاً',m_n:'{0} محطة'},
+  en:{start:'Book your stop now',marq:['Bus parking','Rest lounges','Group meals','Prayer rooms','Restrooms','Bus maintenance','Rooms & flats','Instant QR ticket','PDF & Excel reports'],m_svc:'Available services',m_all:'All stops',m_all_s:'Nearest first',m_n:'{0} stops'}};
 const lp=k=>LPT[isEN()?'en':'ar'][k];
 
 /* ================= الهياكل ================= */
@@ -914,9 +926,9 @@ function resultsHTML(){const L=filtered();return L.length?`<div class="grid">${L
 function homeView(){
   const m=me()||{name:'',loc:GLOC},cats=['الكل',...['مواقف','استراحة','مطعم','مصلى','دورات مياه','صيانة حافلات','غرف','شقق'].filter(k=>visible().some(s=>k==='مطعم'?hasMeals(s):s.sv.includes(k)))];
   return (TICKET?`<div class="notice">${ic('check')}<span style="flex:1">${TICKET}</span><button class="btn sm" data-a="tab" data-v="bookings">${t('show_ticket')}</button></div>`:'')+
-  `<section class="hero${me()?'':' pub'}"><h1>${me()?t('hi',esc(m.name)):t('auth_h1')}</h1>${me()?'':`<p class="lead">${t('auth_lead')}</p>`}
+  `<section class="hero${me()?'':' pub'}"><h1>${me()?t('hi',esc(m.name)):t('auth_h1')}</h1>${me()?'':`<p class="lead">${t('auth_lead')}</p><button class="btn xl glow cta" data-a="svc" data-v="الكل">${lp('start')} ${ic('arrow','flip-rtl')}</button>`}
     <label class="loc">${ic('pin')} ${t('your_loc')} ${GEO?`<b>${t('from_device')}</b>`:`<select id="u-loc">${Object.keys(LOCS).map(k=>`<option value="${k}"${m.loc===k?' selected':''}>${tr(LOCS[k][0])}</option>`).join('')}</select>`}</label>
-    <div class="search">${ic('search')}<input id="q" type="search" placeholder="${t('search_ph')}" value="${esc(SEARCH)}" aria-label="${t('search')}"></div></section>
+    <div class="search">${ic('search')}<input id="q" type="search" placeholder="${t('search_ph')}" value="${esc(SEARCH)}" aria-label="${t('search')}"></div></section>${me()?'':`<div class="gold-strip" aria-hidden="true"><div class="track">${[...lp('marq'),...lp('marq')].map(x=>`<span>${x}</span>`).join('')}</div></div>`}
   <div class="cats" role="group">${cats.map(c=>`<button class="cat" data-a="cat" data-v="${c}" aria-pressed="${CAT===c}"><i><svg viewBox="0 0 24 24" aria-hidden="true">${SV_ICON[c]}</svg></i>${tr(c)}</button>`).join('')}</div>
   <section><div class="sec-head"><h2>${CAT==='الكل'?t('stations'):tr(CAT)}</h2><span class="muted" style="font-size:.85rem">${t('nearest_first')}</span></div><div id="results" style="margin-top:10px">${resultsHTML()}</div></section>`;
 }
