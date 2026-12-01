@@ -259,6 +259,147 @@ main.guest{padding-block:24px 72px;display:grid;gap:18px}main.guest>*{min-width:
 .auth.in-shell .auth-side{padding-block:8px}
 @media (max-width:900px){.tabs.pub-tabs .tab{flex:1;justify-content:center;padding:8px 6px;font-size:.85rem}}
 
+
+/* ================= صفحة الهبوط (الزائر) ================= */
+.pub-bar{position:relative;z-index:30;background:var(--brand);color:#fff}
+.pub-bar .in{display:flex;align-items:center;gap:14px;padding-block:12px;flex-wrap:wrap}
+.pub-nav{display:flex;gap:4px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:4px}
+.pub-nav .tab{color:#d4e6df;padding:7px 14px;border-radius:10px}
+.pub-nav .tab:hover{color:#fff}
+.pub-nav .tab[aria-current="page"]{background:var(--gold);color:var(--on-gold)}
+.pub-bar .tools{display:flex;gap:8px;margin-inline-start:auto}
+@media (max-width:700px){.pub-nav{order:3;width:100%;justify-content:space-between}.pub-nav .tab{flex:1;justify-content:center;padding:8px 4px;font-size:.84rem}}
+
+main.landing{display:block;padding:0;overflow-x:clip}
+.lp-hero{position:relative;overflow:hidden;background:radial-gradient(90% 120% at 100% 0%,#17705c 0%,var(--brand) 45%,#071f19 100%);color:#fff;padding:56px 0 96px;isolation:isolate}
+.lp-hero::before{content:"";position:absolute;inset:0;background-image:var(--pattern);background-size:70px;opacity:.07;z-index:-1;mask-image:linear-gradient(180deg,#000 40%,transparent)}
+.lp-orb{position:absolute;border-radius:50%;filter:blur(60px);z-index:-1;animation:orb 14s ease-in-out infinite alternate}
+.lp-orb.a{width:420px;height:420px;background:rgba(233,185,73,.28);top:-120px;inset-inline-start:-80px}
+.lp-orb.b{width:360px;height:360px;background:rgba(95,196,170,.25);bottom:-140px;inset-inline-end:10%;animation-delay:-6s}
+@keyframes orb{to{transform:translate(40px,30px) scale(1.15)}}
+.lp-star{position:absolute;width:560px;height:560px;inset-inline-end:-160px;top:-120px;opacity:.07;z-index:-1;animation:spin 90s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.lp-hero .in{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.lp-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);padding:6px 14px 6px 10px;border-radius:99px;font-size:.84rem;color:#e7f2ee;backdrop-filter:blur(6px)}
+.lp-eyebrow i{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 0 rgba(74,222,128,.7);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+.lp-hero h1{font-size:clamp(2.1rem,5vw,3.7rem);line-height:1.2;margin:18px 0 0;letter-spacing:-.01em}
+.lp-hero h1 em{font-style:normal;background:linear-gradient(90deg,#f6d77d,#e9b949 40%,#ffe9a8 60%,#e9b949);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+.lp-lead{font-size:clamp(1rem,1.6vw,1.18rem);color:#cfe3dc;max-width:52ch;margin:16px 0 0}
+.lp-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn.xl{padding:14px 26px;font-size:1.05rem;border-radius:14px}
+.btn.glow{box-shadow:0 10px 30px -8px rgba(233,185,73,.7);position:relative;overflow:hidden}
+.btn.glow::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);animation:sweep 3.2s ease-in-out infinite}
+@keyframes sweep{60%,100%{transform:translateX(120%)}}
+.btn.ghost{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.25)}
+.btn.ghost:hover{background:rgba(255,255,255,.14)}
+.lp-trust{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;font-size:.85rem;color:#b9d3ca}
+.lp-trust span{display:inline-flex;align-items:center;gap:6px}.lp-trust svg{color:var(--gold);width:16px;height:16px}
+.lp-stats{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:12px 34px;margin-top:36px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12)}
+.lp-stats b{display:block;font-family:var(--f-head);font-size:clamp(1.5rem,3vw,2.1rem);color:#fff;font-variant-numeric:tabular-nums;line-height:1.2}
+.lp-stats b small{color:var(--gold);font-size:.7em}
+.lp-stats span{font-size:.82rem;color:#a9c6bc}
+/* الكروت العائمة */
+.lp-visual{position:relative;min-height:430px}
+.fcard{position:absolute;background:rgba(255,255,255,.96);color:#13302a;border-radius:20px;box-shadow:0 30px 60px -20px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.4);padding:18px}
+.fcard.main{inset-inline:6% 0;top:10px;animation:float 6s ease-in-out infinite}
+.fcard.tix{width:250px;inset-inline-start:0;bottom:0;animation:float 7s ease-in-out infinite -2s;display:flex;gap:14px;align-items:center}
+.fchip{position:absolute;display:inline-flex;align-items:center;gap:8px;background:#fff;color:#13302a;font-weight:700;font-size:.85rem;padding:10px 14px;border-radius:14px;box-shadow:0 18px 40px -12px rgba(0,0,0,.5);animation:float 5s ease-in-out infinite -1s}
+.fchip{z-index:3}.fchip.c1{inset-inline-end:-6px;bottom:96px}.fchip.c2{inset-inline-end:30%;top:-34px;background:var(--gold);color:var(--on-gold)}
+.fchip svg{width:18px;height:18px;color:var(--accent)}.fchip.c2 svg{color:var(--on-gold)}
+@keyframes float{50%{transform:translateY(-12px)}}
+.fc-top{display:flex;align-items:center;gap:12px}
+.fc-ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--cv1),var(--cv2));color:#fff;flex:none}
+.fc-ic svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fc-top b{display:block;font-family:var(--f-head);font-size:1rem}.fc-top small{color:#5b6f69;font-size:.8rem}
+.fc-live{margin-inline-start:auto;font-size:.72rem;font-weight:800;color:#b42318;background:#fde8e6;padding:3px 9px;border-radius:99px;display:inline-flex;align-items:center;gap:5px}
+.fc-live i{width:7px;height:7px;border-radius:50%;background:#e5484d;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.2}}
+.fc-eta{display:flex;align-items:end;justify-content:space-between;margin:18px 0 10px}
+.fc-eta b{font-family:var(--f-head);font-size:2.4rem;line-height:1;color:var(--accent,#0f6b5a)}.fc-eta b small{font-size:.9rem;color:#5b6f69;margin-inline-start:4px}
+.fc-eta span{font-size:.8rem;color:#5b6f69;text-align:end}
+.fc-bar{height:10px;border-radius:99px;background:#e9f1ed;overflow:hidden}
+.fc-bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#1b6e3e,#e9b949,#e5484d);width:var(--w);animation:grow 1.6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{from{width:0}}
+.fc-row{display:flex;justify-content:space-between;font-size:.78rem;color:#5b6f69;margin-top:6px}
+.fc-svcs{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}.fc-svcs span{font-size:.74rem;background:#e9f1ed;color:#0f6b5a;padding:4px 10px;border-radius:99px;font-weight:600}
+.qr-mini{width:64px;height:64px;flex:none;display:grid;grid-template-columns:repeat(9,1fr);gap:1px;padding:5px;background:#fff;border:1px solid #d6e2dd;border-radius:10px}
+.qr-mini i{background:#13302a;border-radius:1px}.qr-mini i.o{background:transparent}
+.tix b{font-family:var(--f-head);display:block}.tix small{color:#5b6f69;font-size:.78rem;display:block}
+.tix .code{font-variant-numeric:tabular-nums;letter-spacing:.06em;color:#0f6b5a;font-weight:800}
+/* شريط الخدمات المتحرك */
+.lp-marquee{background:var(--gold);color:var(--on-gold);overflow:hidden;transform:rotate(-1.2deg);margin:-26px -10px 0;position:relative;z-index:2;box-shadow:0 10px 30px -10px rgba(0,0,0,.3)}
+.lp-marquee .track{display:flex;gap:46px;width:max-content;padding:14px 0;animation:marq 32s linear infinite;font-family:var(--f-head);font-weight:800;font-size:1.02rem}
+.lp-marquee .track span{display:inline-flex;align-items:center;gap:46px;white-space:nowrap}
+.lp-marquee .track span::after{content:"✦";opacity:.55}
+@keyframes marq{to{transform:translateX(50%)}}
+[dir=ltr] .lp-marquee .track{animation-name:marqL}@keyframes marqL{to{transform:translateX(-50%)}}
+/* الأقسام */
+.lp-sec{padding:84px 0 0}
+.lp-sec .in{display:grid;gap:34px}
+.lp-head{text-align:center;max-width:640px;margin-inline:auto;display:grid;gap:10px}
+.lp-kick{justify-self:center;font-size:.8rem;font-weight:800;letter-spacing:.04em;color:var(--accent);background:var(--surface2);border:1px solid var(--line);padding:4px 12px;border-radius:99px}
+.lp-head h2{font-size:clamp(1.6rem,3.4vw,2.4rem)}
+.lp-head p{color:var(--muted);margin:0;font-size:1.02rem}
+.lp-feats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.feat{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px;display:grid;gap:10px;align-content:start;transition:transform .25s,box-shadow .25s,border-color .25s;position:relative;overflow:hidden}
+.feat:hover{transform:translateY(-6px);box-shadow:0 24px 40px -20px rgba(13,68,56,.35);border-color:var(--accent)}
+.feat .fi{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--brand2));color:#fff;box-shadow:0 10px 20px -8px rgba(15,107,90,.6)}
+.feat:nth-child(2) .fi{background:linear-gradient(135deg,#e3b23c,#c98a1a)}.feat:nth-child(3) .fi{background:linear-gradient(135deg,#4f86b8,#2c5d8f)}.feat:nth-child(4) .fi{background:linear-gradient(135deg,#a26cb5,#7a4b8c)}
+.feat .fi svg{width:26px;height:26px}
+.feat h3{font-size:1.08rem}.feat p{margin:0;color:var(--muted);font-size:.92rem}
+.lp-roles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.role{border-radius:24px;padding:28px;display:grid;gap:14px;align-content:start;background:var(--surface);border:1px solid var(--line);position:relative;overflow:hidden}
+.role.hot{background:radial-gradient(120% 120% at 100% 0%,var(--brand2),var(--brand));color:#fff;border-color:transparent;transform:scale(1.03);box-shadow:0 30px 60px -25px rgba(13,68,56,.7)}
+.role.hot::before{content:"";position:absolute;inset:0;background-image:var(--pattern);background-size:60px;opacity:.07}
+.role>*{position:relative}
+.role .tag{justify-self:start;font-size:.74rem;font-weight:800;background:var(--gold);color:var(--on-gold);padding:3px 10px;border-radius:99px}
+.role .ri{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;background:var(--surface2);color:var(--accent)}
+.role.hot .ri{background:rgba(255,255,255,.12);color:var(--gold)}
+.role .ri svg{width:30px;height:30px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.role h3{font-size:1.3rem}.role>p{margin:0;color:var(--muted)}.role.hot>p{color:#cfe3dc}
+.role ul{list-style:none;margin:4px 0 8px;padding:0;display:grid;gap:9px;font-size:.93rem}
+.role li{display:flex;gap:9px;align-items:flex-start}.role li svg{flex:none;width:18px;height:18px;color:var(--ok);margin-top:3px}.role.hot li svg{color:var(--gold)}
+.role .btn{justify-self:stretch;margin-top:auto}
+.lp-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:st;position:relative}
+.lp-steps::before{content:"";position:absolute;top:34px;inset-inline:16%;border-top:2px dashed var(--line)}
+.step{text-align:center;display:grid;gap:10px;justify-items:center;position:relative}
+.step .n{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:var(--surface);border:2px solid var(--accent);color:var(--accent);font-family:var(--f-head);font-size:1.5rem;font-weight:800;box-shadow:0 0 0 8px var(--bg)}
+.step h3{font-size:1.1rem}.step p{margin:0;color:var(--muted);max-width:30ch;font-size:.93rem}
+.lp-video{position:relative;border-radius:24px;padding:12px;background:linear-gradient(135deg,var(--brand),#071f19);box-shadow:0 40px 80px -30px rgba(13,68,56,.6);max-width:920px;width:100%;margin-inline:auto}
+.lp-video::before{content:"";display:block;height:14px;margin:-2px 4px 10px;background:radial-gradient(circle at 7px 7px,#e5484d 4px,transparent 5px),radial-gradient(circle at 25px 7px,#e9b949 4px,transparent 5px),radial-gradient(circle at 43px 7px,#4ade80 4px,transparent 5px);background-repeat:no-repeat}
+[dir=rtl] .lp-video::before{transform:scaleX(-1)}
+.lp-video video{display:block;width:100%;aspect-ratio:16/9;border-radius:14px;background:#000}
+.lp-browse{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:clamp(14px,3vw,28px);display:grid;gap:18px;box-shadow:var(--shadow)}
+.lp-revs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.qcard{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;display:grid;gap:12px;align-content:start}
+.qcard .stars{font-size:1.05rem;letter-spacing:2px}
+.qcard p{margin:0;font-size:1rem;line-height:1.8}
+.qcard footer{display:flex;align-items:center;gap:10px;margin-top:auto}.qcard footer b{display:block;font-size:.92rem}.qcard footer small{color:var(--muted);font-size:.8rem}
+.lp-final{margin:90px 0 0;position:relative;overflow:hidden;border-radius:28px;padding:clamp(28px,6vw,64px);background:linear-gradient(120deg,#e9b949,#f6d77d 50%,#e3a92c);color:var(--on-gold);display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
+.lp-final::before{content:"";position:absolute;inset:0;background-image:var(--pattern);background-size:64px;opacity:.25;filter:invert(1);mix-blend-mode:multiply}
+.lp-final>*{position:relative}
+.lp-final h2{font-size:clamp(1.6rem,3.4vw,2.5rem)}.lp-final p{margin:8px 0 0;font-size:1.05rem;opacity:.85}
+.lp-final .btn.pri{background:var(--brand);color:#fff;box-shadow:0 14px 30px -10px rgba(13,68,56,.7)}
+.lp-foot{margin-top:60px;padding:28px 0 calc(28px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);color:var(--muted);font-size:.86rem}
+.lp-foot .in{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.lp-foot .brand{color:var(--ink)}
+/* ظهور تدريجي */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.reveal.on{opacity:1;transform:none}
+@media (max-width:980px){
+  .lp-hero .in{grid-template-columns:1fr}.lp-visual{min-height:380px;max-width:480px;width:100%;margin-inline:auto}
+  .lp-feats{grid-template-columns:repeat(2,1fr)}.lp-roles,.lp-revs{grid-template-columns:1fr}.role.hot{transform:none}
+}
+@media (max-width:640px){
+  .lp-hero{padding:34px 0 80px}.lp-stats{grid-template-columns:repeat(2,1fr)}
+  .lp-feats,.lp-steps{grid-template-columns:1fr}.lp-steps::before{display:none}
+  .lp-final{grid-template-columns:1fr;text-align:center}.lp-final .lp-cta{justify-content:center}
+  .lp-cta .btn{flex:1}.fcard.tix{width:230px}.fchip.c1{display:none}
+}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.lp-orb,.lp-star,.fcard,.fchip,.lp-marquee .track{animation:none!important}}
+
 /* ---------- dashboard widgets ---------- */
 .welcome{position:relative;overflow:hidden;border-radius:20px;padding:22px;background:radial-gradient(120% 140% at 100% 0%,var(--brand2),var(--brand));color:#fff;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center}
 .welcome::before{content:"";position:absolute;inset:0;background-image:var(--pattern);background-size:70px;opacity:.08}
@@ -795,15 +936,134 @@ function authView(inShell){
   return `<div class="auth${inShell?' in-shell':''}">${art}<section class="auth-side">${inShell?'':`<div class="auth-tools">${toolBtns()}</div>`}<div class="auth-form">${form}</div></section></div>`;
 }
 
+
+/* ================= صفحة الهبوط للزائر ================= */
+const LPT={
+ar:{eyebrow:'محطات الطريق لضيوف الرحمن · متاح الآن',start:'ابدأ مجانًا',browse:'تصفّح المحطات',tr1:'مجاني للضيوف',tr2:'تذكرة QR فورية',tr3:'عربي وEnglish',
+ s_st:'محطة على الطريق',s_ct:'مدن',s_rt:'متوسط التقييم',s_rv:'تقييم حقيقي',live:'مباشر',arrive:'توصل خلال',min:'دقيقة',occ:'الإشغال الآن',
+ light:'خفيف',busy:'زحمة',ticket:'تذكرة الحجز',confirmed:'تم تأكيد الحجز',pts:'+10 نقاط ولاء',
+ marq:['مواقف حافلات','جلسات استراحة','وجبات جماعية','مصليات','دورات مياه','صيانة حافلات','غرف وشقق','زحام مباشر','تقارير PDF و Excel'],
+ f_k:'ليش راحة ضيف؟',f_h:'كل اللي تحتاجه في الطريق، في مكان واحد',f_p:'من لحظة تحرّك الحافلة لين توصل المحطة، كل شي محسوب ومرتّب.',
+ f:[['clock','وقت الوصول تلقائي','نحسب المسافة من موقعك لأقرب محطة ونعرض لك متى توصل بالضبط.'],['ticket','حجز فوري بتذكرة QR','احجز الموقف أو الاستراحة بضغطة، وتوصلك تذكرة جاهزة للمسح.'],['meal','وجبات بمسببات الحساسية','اطلب لنفسك أو لمجموعتك، وكل وجبة مكتوب عليها مسببات الحساسية.'],['chart','زحام لحظي وتقارير','شوف زحمة المحطة قبل توصل، وحمّل تقاريرك PDF أو Excel.']],
+ r_k:'حساب لكل دور',r_h:'سواء كنت ضيف، حملة، أو صاحب محطة',r_p:'نتعرف على نوع حسابك تلقائيًا ونفتح لك اللوحة المناسبة.',pop:'الأكثر استخدامًا',
+ roles:{user:['ضيف / سائق','لرحلة مريحة بدون انتظار.',['احجز موقف واستراحة قبل توصل','اطلب وجبتك وادفع عند الاستلام','اجمع نقاط واستبدلها بمكافآت'],'سجّل كضيف'],
+  campaign:['صاحب حملة','اهتم بضيوفك من محفظة وحدة.',['اطلب وجبات لكل ضيوفك دفعة وحدة','تابع ميزانية الحملة لحظة بلحظة','تقارير مصروفات PDF و Excel'],'سجّل حملتك'],
+  owner:['صاحب محطة','زوّد دخلك واستقبل حجوزات أكثر.',['استقبل حجوزات وطلبات الضيوف','حدّث حالة الزحام بضغطة','أرباحك وخسائرك في تقارير واضحة'],'سجّل محطتك']},
+ h_k:'كيف تشتغل؟',h_h:'ثلاث خطوات وتكون جاهز',h:[['أنشئ حسابك','دقيقة وحدة، واختر نوع حسابك.'],['اختر محطتك','نرتّب لك المحطات من الأقرب، مع الزحام والتقييم.'],['احجز وانطلق','تذكرتك جاهزة، ووجبتك تنتظرك لما توصل.']],
+ v_k:'شوف بنفسك',v_h:'جولة سريعة داخل راحة ضيف',v_p:'دقيقتين تعرّفك على التجربة كاملة.',
+ b_k:'المحطات',b_h:'المحطات القريبة منك الآن',b_p:'تصفّح بحرية، وسجّل دخولك لما تبغى تحجز.',
+ q_k:'آراء الضيوف',q_h:'ناس جرّبوها قبلك',
+ fin_h:'جاهز لرحلة أريح؟',fin_p:'انضم الآن مجانًا، وخلّ الطريق علينا.',have:'عندي حساب',rights:'جميع الحقوق محفوظة'},
+en:{eyebrow:'Rest stops for pilgrims on the road · Live now',start:'Get started free',browse:'Browse stops',tr1:'Free for guests',tr2:'Instant QR ticket',tr3:'Arabic & English',
+ s_st:'Stops on the road',s_ct:'Cities',s_rt:'Average rating',s_rv:'Real reviews',live:'LIVE',arrive:'You arrive in',min:'min',occ:'Occupancy now',
+ light:'Light',busy:'Busy',ticket:'Booking ticket',confirmed:'Booking confirmed',pts:'+10 loyalty points',
+ marq:['Bus parking','Rest lounges','Group meals','Prayer rooms','Restrooms','Bus maintenance','Rooms & flats','Live crowd levels','PDF & Excel reports'],
+ f_k:'Why Rahat Dayf?',f_h:'Everything you need on the road, in one place',f_p:'From the moment the bus leaves until you reach the stop, it is all worked out.',
+ f:[['clock','Arrival time, automatic','We measure from where you are to the nearest stop and show exactly when you will arrive.'],['ticket','Instant booking with a QR ticket','Book parking or a rest area in one tap and get a ticket ready to scan.'],['meal','Meals with allergens shown','Order for yourself or your group, with allergens on every meal.'],['chart','Live crowds and reports','See how busy a stop is before you get there, and download PDF or Excel reports.']],
+ r_k:'An account for every role',r_h:'Guest, campaign or stop owner',r_p:'We recognise your account type and open the right dashboard.',pop:'Most popular',
+ roles:{user:['Guest / driver','A smooth trip with no waiting.',['Book parking and rest before you arrive','Order a meal and pay on pickup','Earn points and redeem rewards'],'Join as a guest'],
+  campaign:['Campaign owner','Look after your guests from one wallet.',['Order meals for all your guests at once','Track the campaign budget live','Spending reports in PDF and Excel'],'Register your campaign'],
+  owner:['Stop owner','Grow income and take more bookings.',['Receive guest bookings and orders','Update the crowd level in one tap','Clear profit and loss reports'],'Register your stop']},
+ h_k:'How it works',h_h:'Three steps and you are set',h:[['Create your account','One minute, and pick your account type.'],['Pick your stop','Stops sorted nearest first, with crowd and rating.'],['Book and go','Your ticket is ready and your meal is waiting.']],
+ v_k:'See it yourself',v_h:'A quick tour of Rahat Dayf',v_p:'Two minutes to see the whole experience.',
+ b_k:'Stops',b_h:'Stops near you right now',b_p:'Browse freely, and sign in when you want to book.',
+ q_k:'Guest reviews',q_h:'People who tried it before you',
+ fin_h:'Ready for an easier trip?',fin_p:'Join free now and leave the road to us.',have:'I have an account',rights:'All rights reserved'}};
+const lp=k=>LPT[isEN()?'en':'ar'][k];
+let SEEN_REVEAL=new Set(),COUNTED=false;
+function qrMini(seed){let x=seed*9301+49297,o='';for(let i=0;i<81;i++){const r=Math.floor(i/9),c=i%9,fin=(r<3&&c<3)||(r<3&&c>5)||(r>5&&c<3);
+  let on;if(fin){const rr=r%6,cc=c%6;on=!(rr===1&&cc===1)}else{x=(x*9301+49297)%233280;on=x/233280>.5}o+=`<i${on?'':' class="o"'}></i>`}return `<div class="qr-mini" aria-hidden="true">${o}</div>`}
+function landingView(){
+  const V=visible(),n=V.length,cities=new Set(V.map(s=>s.city)).size,rv=S.reviews,avgAll=rv.length?rv.reduce((a,r)=>a+r.stars,0)/rv.length:0;
+  const near=filtered()[0]||V[0],e=near?eta(near):null,load=near?near.load:42,R=(i,d)=>`class="reveal" data-r="${i}" style="--d:${d||0}s"`;
+  const star='<svg class="lp-star" viewBox="0 0 60 60" aria-hidden="true"><path d="M30 2l8 20 20 8-20 8-8 20-8-20-20-8 20-8z" fill="none" stroke="#fff" stroke-width=".6"/><rect x="14" y="14" width="32" height="32" fill="none" stroke="#fff" stroke-width=".6" transform="rotate(45 30 30)"/></svg>';
+  const cnt=(v,dec,suf='')=>`<b data-count="${v}" data-dec="${dec||0}">${COUNTED?(dec?v.toFixed(dec):fmt(v)):'0'}${suf}</b>`;
+  const roles=['user','campaign','owner'];
+  const goodRevs=rv.filter(r=>r.stars>=4&&r.text&&r.text.length>8).slice(0,3);
+  const marq=lp('marq'),track=[...marq,...marq].map(x=>`<span>${x}</span>`).join('');
+  return `<section class="lp-hero"><span class="lp-orb a"></span><span class="lp-orb b"></span>${star}
+    <div class="in">
+      <div>
+        <span class="lp-eyebrow"><i></i>${lp('eyebrow')}</span>
+        <h1>${t('auth_h1')}</h1>
+        <p class="lp-lead">${t('auth_lead')}</p>
+        <div class="lp-cta"><button class="btn xl glow" data-a="join" data-v="user">${lp('start')} ${ic('arrow','flip-rtl')}</button><button class="btn xl ghost" data-a="lp-browse">${ic('search')} ${lp('browse')}</button></div>
+        <div class="lp-trust"><span>${ic('check')} ${lp('tr1')}</span><span>${ic('check')} ${lp('tr2')}</span><span>${ic('check')} ${lp('tr3')}</span></div>
+        <div class="lp-stats">
+          <div>${cnt(n||19)}<span>${lp('s_st')}</span></div><div>${cnt(cities||3)}<span>${lp('s_ct')}</span></div>
+          <div>${cnt(avgAll||4.6,1,' <small>★</small>')}<span>${lp('s_rt')}</span></div><div>${cnt(rv.length||120,0,'<small>+</small>')}<span>${lp('s_rv')}</span></div>
+        </div>
+      </div>
+      <div class="lp-visual" aria-hidden="true">
+        <span class="fchip c2">${ic('star')} ${near&&reviewsOf(near.id).length?avg(near.id).toFixed(1):'4.8'} · ${near?esc(tr(near.city)):''}</span>
+        <div class="fcard main">
+          <div class="fc-top"><span class="fc-ic"><svg viewBox="0 0 24 24">${SV_ICON[near?mainSv(near):'الكل']||SV_ICON['الكل']}</svg></span><div><b>${near?esc(near.name):t('app')}</b><small>${near?esc(near.area)+' · '+esc(tr(near.city)):''}</small></div><span class="fc-live"><i></i>${lp('live')}</span></div>
+          <div class="fc-eta"><div><span style="display:block;font-size:.8rem;color:#5b6f69">${lp('arrive')}</span><b>${e&&e.min<9999?e.min:12}<small>${lp('min')}</small></b></div><span>${e&&e.at!=='—'?e.at:''}<br>${e&&e.km!=='—'?e.km+' km':''}</span></div>
+          <div class="fc-bar" style="--w:${Math.max(8,load)}%"><i></i></div>
+          <div class="fc-row"><span>${lp('occ')}</span><b style="color:#13302a">${load}% · ${load<40?lp('light'):load<75?t('medium'):lp('busy')}</b></div>
+          <div class="fc-svcs">${(near?near.sv:[]).slice(0,4).map(x=>`<span>${esc(tr(x))}</span>`).join('')}</div>
+        </div>
+        <div class="fcard tix">${qrMini(near?near.id:7)}<div><small>${lp('ticket')}</small><b class="code">RD-${String(2741+(near?near.id:0))}</b><small style="color:#1b6e3e;font-weight:700">✓ ${lp('confirmed')}</small></div></div>
+        <span class="fchip c1">${ic('gift')} ${lp('pts')}</span>
+      </div>
+    </div></section>
+  <div class="lp-marquee" aria-hidden="true"><div class="track">${track}</div></div>
+
+  <section class="lp-sec"><div class="in">
+    <div class="lp-head" ${R(1)}><span class="lp-kick">${lp('f_k')}</span><h2>${lp('f_h')}</h2><p>${lp('f_p')}</p></div>
+    <div class="lp-feats">${lp('f').map((f,i)=>`<div class="feat reveal" data-r="${10+i}" style="--d:${i*.1}s"><span class="fi">${ic(f[0])}</span><h3>${f[1]}</h3><p>${f[2]}</p></div>`).join('')}</div>
+  </div></section>
+
+  <section class="lp-sec"><div class="in">
+    <div class="lp-head" ${R(2)}><span class="lp-kick">${lp('r_k')}</span><h2>${lp('r_h')}</h2><p>${lp('r_p')}</p></div>
+    <div class="lp-roles">${roles.map((k,i)=>{const r=lp('roles')[k];return `<div class="role reveal${k==='user'?' hot':''}" data-r="${20+i}" style="--d:${i*.12}s">${k==='user'?`<span class="tag">${lp('pop')}</span>`:''}<span class="ri"><svg viewBox="0 0 48 48" aria-hidden="true">${ROLE_ICON[k]}</svg></span><h3>${r[0]}</h3><p>${r[1]}</p><ul>${r[2].map(x=>`<li>${ic('check')}<span>${x}</span></li>`).join('')}</ul><button class="btn ${k==='user'?'':'pri'}" data-a="join" data-v="${k}">${r[3]} ${ic('arrow','flip-rtl')}</button></div>`}).join('')}</div>
+  </div></section>
+
+  <section class="lp-sec"><div class="in">
+    <div class="lp-head" ${R(3)}><span class="lp-kick">${lp('h_k')}</span><h2>${lp('h_h')}</h2></div>
+    <div class="lp-steps">${lp('h').map((h,i)=>`<div class="step reveal" data-r="${30+i}" style="--d:${i*.15}s"><span class="n">${i+1}</span><h3>${h[0]}</h3><p>${h[1]}</p></div>`).join('')}</div>
+  </div></section>
+
+  <section class="lp-sec"><div class="in">
+    <div class="lp-head" ${R(4)}><span class="lp-kick">${lp('v_k')}</span><h2>${lp('v_h')}</h2><p>${lp('v_p')}</p></div>
+    <div class="lp-video reveal" data-r="40"><video src="media/rahat-dayf-demo.mp4" poster="media/rahat-dayf-poster.jpg" controls playsinline preload="none"></video></div>
+  </div></section>
+
+  <section class="lp-sec" id="lp-browse"><div class="in">
+    <div class="lp-head" ${R(5)}><span class="lp-kick">${lp('b_k')}</span><h2>${lp('b_h')}</h2><p>${lp('b_p')}</p></div>
+    <div class="lp-browse">${homeView()}</div>
+  </div></section>
+
+  ${goodRevs.length?`<section class="lp-sec"><div class="in">
+    <div class="lp-head" ${R(6)}><span class="lp-kick">${lp('q_k')}</span><h2>${lp('q_h')}</h2></div>
+    <div class="lp-revs">${goodRevs.map((r,i)=>`<figure class="qcard reveal" data-r="${60+i}" style="--d:${i*.1}s;margin:0"><span class="stars">${starStr(r.stars)}</span><p>«${esc(r.text)}»</p><footer><span class="av">${initial(r.name)}</span><div><b>${esc(r.name)}</b><small>${esc(stName(r.st))}</small></div></footer></figure>`).join('')}</div>
+  </div></section>`:''}
+
+  <div class="in"><section class="lp-final reveal" data-r="70"><div><h2>${lp('fin_h')}</h2><p>${lp('fin_p')}</p></div>
+    <div class="lp-cta" style="margin:0"><button class="btn xl pri" data-a="join" data-v="user">${lp('start')} ${ic('arrow','flip-rtl')}</button><button class="btn xl soft" data-a="pub" data-v="login">${lp('have')}</button></div></section></div>
+  <footer class="lp-foot"><div class="in"><div class="brand"><img src="${LOGO}" alt=""><span>${t('app')}</span></div><span>© ${new Date().getFullYear()} ${t('app')} · ${lp('rights')}</span></div></footer>`;
+}
+function initLanding(){
+  const els=[...document.querySelectorAll('.reveal')];
+  els.forEach(el=>{if(SEEN_REVEAL.has(el.dataset.r))el.classList.add('on')});
+  if(!('IntersectionObserver' in window)){els.forEach(el=>el.classList.add('on'));return}
+  const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('on');SEEN_REVEAL.add(en.target.dataset.r);io.unobserve(en.target)}}),{threshold:.12});
+  els.filter(el=>!el.classList.contains('on')).forEach(el=>io.observe(el));
+  if(!COUNTED){COUNTED=true;const t0=performance.now(),D=1600;
+    const nodes=[...document.querySelectorAll('[data-count]')].map(b=>({b,v:+b.dataset.count,d:+b.dataset.dec,suf:b.innerHTML.replace(/^[^<]*/,'')}));
+    const step=now=>{const p=Math.min(1,(now-t0)/D),k=1-Math.pow(1-p,3);nodes.forEach(x=>{if(!x.b.isConnected)return;const v=x.v*k;x.b.innerHTML=(x.d?v.toFixed(x.d):fmt(v))+x.suf});if(p<1)requestAnimationFrame(step)};
+    requestAnimationFrame(step)}
+}
+
 /* ================= الهياكل ================= */
 const PUB_TABS=[['stations','t_home','home'],['login','login','user'],['signup','signup','plus']];
-function publicShell(body){
-  return `<header class="bar"><div class="in">
-      <div class="brand"><img src="${LOGO}" alt=""><span>${t('app')}</span></div><div class="sp"></div>
-      <div style="display:flex;gap:8px">${toolBtns('on-dark')}</div>
+function publicShell(body,landing){
+  return `<header class="pub-bar"><div class="in">
+      <div class="brand"><img src="${LOGO}" alt=""><span>${t('app')}</span></div>
+      <nav class="pub-nav" aria-label="${t('menu')}">${PUB_TABS.map(x=>`<button class="tab" data-a="pub" data-v="${x[0]}"${PUB===x[0]?' aria-current="page"':''}>${ic(x[2])}<span>${t(x[1])}</span></button>`).join('')}</nav>
+      <div class="tools">${toolBtns('on-dark')}</div>
     </div></header>
-    <nav class="tabs pub-tabs" aria-label="${t('menu')}"><div class="in">${PUB_TABS.map(x=>`<button class="tab" data-a="pub" data-v="${x[0]}"${PUB===x[0]?' aria-current="page"':''}>${ic(x[2])}<span>${t(x[1])}</span></button>`).join('')}</div></nav>
-    <main class="in guest">${body}</main>`;
+    ${landing?`<main class="landing">${body}</main>`:`<main class="in guest">${body}</main>`}`;
 }
 function guestShell(body){
   const m=me(),tabs=ROLES.user.tabs;
@@ -1213,7 +1473,9 @@ function render(){
   if(!me()){
     S.session=null;TOKEN=null;keepToken();MODAL=null;DRAWER=false;
     if(PUB!=='stations')AUTH=PUB;
-    app.innerHTML=publicShell(PUB==='stations'?(DETAIL!=null&&ST(DETAIL)?stationPage():homeView()):authView(true));
+    const land=PUB==='stations'&&!(DETAIL!=null&&ST(DETAIL));
+    app.innerHTML=publicShell(PUB==='stations'?(land?landingView():stationPage()):authView(true),land);
+    if(land)initLanding();
   }else{
   const m=me(),tabs=ROLES[m.role].tabs;
   if(!tabs.some(x=>x[0]===S.view))S.view=tabs[0][0];
@@ -1279,6 +1541,8 @@ document.addEventListener('click',async e=>{
   if((a==='backdrop'||a==='drawer-bd')&&e.target!==el)return;
   if(!m&&['book','meal','review'].includes(a)){PUB='login';AUTH='login';window.scrollTo(0,0);render();toast(t('need_login'));return}
   switch(a){
+    case 'join':PICK=v;PUB='signup';AUTH='signup';window.scrollTo(0,0);break;
+    case 'lp-browse':{const b=document.getElementById('lp-browse');if(b)b.scrollIntoView({behavior:'smooth'});return}
     case 'pub':PUB=v;if(v!=='stations')AUTH=v;else DETAIL=null;window.scrollTo(0,0);break;
     case 'lang':LANG=isEN()?'ar':'en';try{localStorage.setItem('rahat_lang',LANG)}catch(x){}KEEP_SCROLL=true;break;
     case 'theme':{const nx=themeNow()==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',nx);try{localStorage.setItem('rahat_theme',nx)}catch(x){}KEEP_SCROLL=true;break}
