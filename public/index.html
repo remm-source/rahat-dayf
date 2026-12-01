@@ -953,7 +953,7 @@ function authView(inShell){
 
 /* ================= صفحة الهبوط للزائر ================= */
 const LPT={
-ar:{eyebrow:'محطات الطريق لضيوف الرحمن · متاح الآن',start:'ابدأ مجانًا',browse:'تصفّح المحطات',tr1:'مجاني للضيوف',tr2:'تذكرة QR فورية',tr3:'عربي وEnglish',
+ar:{eyebrow:'محطات الطريق لضيوف الرحمن · متاح الآن',start:'احجز محطتك الآن',browse:'تصفّح المحطات',tr1:'حجز بضغطة',tr2:'تذكرة QR فورية',tr3:'عربي وEnglish',
  s_st:'محطة على الطريق',s_ct:'مدن',s_rt:'متوسط التقييم',s_rv:'تقييم حقيقي',live:'مباشر',arrive:'توصل خلال',min:'دقيقة',occ:'الإشغال الآن',
  light:'خفيف',busy:'زحمة',ticket:'تذكرة الحجز',confirmed:'تم تأكيد الحجز',pts:'+10 نقاط ولاء',
  marq:['مواقف حافلات','جلسات استراحة','وجبات جماعية','مصليات','دورات مياه','صيانة حافلات','غرف وشقق','زحام مباشر','تقارير PDF و Excel'],
@@ -967,8 +967,8 @@ ar:{eyebrow:'محطات الطريق لضيوف الرحمن · متاح الآ�
  v_k:'شوف بنفسك',v_h:'جولة سريعة داخل راحة ضيف',v_p:'دقيقتين تعرّفك على التجربة كاملة.',
  b_k:'المحطات',b_h:'المحطات القريبة منك الآن',b_p:'تصفّح بحرية، وسجّل دخولك لما تبغى تحجز.',
  q_k:'آراء الضيوف',q_h:'ناس جرّبوها قبلك',
- fin_h:'جاهز لرحلة أريح؟',fin_p:'انضم الآن مجانًا، وخلّ الطريق علينا.',have:'عندي حساب',rights:'جميع الحقوق محفوظة',m_svc:'الخدمات المتوفرة',m_all:'كل المحطات',m_all_s:'الأقرب لك أولاً',m_n:'{0} محطة',m_main:'القائمة'},
-en:{eyebrow:'Rest stops for pilgrims on the road · Live now',start:'Get started free',browse:'Browse stops',tr1:'Free for guests',tr2:'Instant QR ticket',tr3:'Arabic & English',
+ fin_h:'جاهز لرحلة أريح؟',fin_p:'انضم الآن، وخلّ الطريق علينا.',have:'عندي حساب',rights:'جميع الحقوق محفوظة',m_svc:'الخدمات المتوفرة',m_all:'كل المحطات',m_all_s:'الأقرب لك أولاً',m_n:'{0} محطة',m_main:'القائمة'},
+en:{eyebrow:'Rest stops for pilgrims on the road · Live now',start:'Book your stop now',browse:'Browse stops',tr1:'Book in one tap',tr2:'Instant QR ticket',tr3:'Arabic & English',
  s_st:'Stops on the road',s_ct:'Cities',s_rt:'Average rating',s_rv:'Real reviews',live:'LIVE',arrive:'You arrive in',min:'min',occ:'Occupancy now',
  light:'Light',busy:'Busy',ticket:'Booking ticket',confirmed:'Booking confirmed',pts:'+10 loyalty points',
  marq:['Bus parking','Rest lounges','Group meals','Prayer rooms','Restrooms','Bus maintenance','Rooms & flats','Live crowd levels','PDF & Excel reports'],
@@ -982,7 +982,7 @@ en:{eyebrow:'Rest stops for pilgrims on the road · Live now',start:'Get started
  v_k:'See it yourself',v_h:'A quick tour of Rahat Dayf',v_p:'Two minutes to see the whole experience.',
  b_k:'Stops',b_h:'Stops near you right now',b_p:'Browse freely, and sign in when you want to book.',
  q_k:'Guest reviews',q_h:'People who tried it before you',
- fin_h:'Ready for an easier trip?',fin_p:'Join free now and leave the road to us.',have:'I have an account',rights:'All rights reserved',m_svc:'Available services',m_all:'All stops',m_all_s:'Nearest first',m_n:'{0} stops',m_main:'Menu'}};
+ fin_h:'Ready for an easier trip?',fin_p:'Join now and leave the road to us.',have:'I have an account',rights:'All rights reserved',m_svc:'Available services',m_all:'All stops',m_all_s:'Nearest first',m_n:'{0} stops',m_main:'Menu'}};
 const lp=k=>LPT[isEN()?'en':'ar'][k];
 let SEEN_REVEAL=new Set(),COUNTED=false;
 function qrMini(seed){let x=seed*9301+49297,o='';for(let i=0;i<81;i++){const r=Math.floor(i/9),c=i%9,fin=(r<3&&c<3)||(r<3&&c>5)||(r>5&&c<3);
