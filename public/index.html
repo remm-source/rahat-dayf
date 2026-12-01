@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Noto+Kufi+Arabic:wght@600;800&display=swap">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <style>
 /* Rahat Dayf — hospitality for pilgrims: deep haram green, warm dates gold, an 8-point star motif.
    Layout: guests get a consumer app (top bar + tabs); staff (campaign/owner/admin) get a dashboard with a side rail. */
@@ -252,6 +253,12 @@ main.guest{padding-block:24px 72px;display:grid;gap:18px}main.guest>*{min-width:
   .acct-id{display:none}
 }
 
+/* ---------- public (not signed in) ---------- */
+.tabs.pub-tabs .in{gap:6px}
+.auth.in-shell{min-height:auto;border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-top:18px}
+.auth.in-shell .auth-side{padding-block:8px}
+@media (max-width:900px){.tabs.pub-tabs .tab{flex:1;justify-content:center;padding:8px 6px;font-size:.85rem}}
+
 /* ---------- dashboard widgets ---------- */
 .welcome{position:relative;overflow:hidden;border-radius:20px;padding:22px;background:radial-gradient(120% 140% at 100% 0%,var(--brand2),var(--brand));color:#fff;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center}
 .welcome::before{content:"";position:absolute;inset:0;background-image:var(--pattern);background-size:70px;opacity:.08}
@@ -480,7 +487,7 @@ ar:{
  e_people:'أدخل عدد الأفراد رقمًا صحيحًا من 1 فأكثر',e_qty:'أدخل العدد رقمًا صحيحًا من 1 فأكثر',e_comment:'اكتب تعليقك أولاً',e_balance:'الرصيد غير كافٍ لهذا الطلب',e_no_station:'لا توجد محطة بمطعم متاحة',e_name:'أدخل الاسم أولاً',e_generic:'تعذّر حفظ التغيير. حاول مرة ثانية.',e_net:'تعذّر الاتصال بالخادم. تأكد من الإنترنت.',e_noapi:'الخادم غير منشور بعد (لا يوجد /api).',
  pdf_tip:'اختر «حفظ بتنسيق PDF» من نافذة الطباعة',
  // reports
- rep_title:'التقارير',pdf:'تحميل PDF',period:'الفترة',p_today:'اليوم',p_7d:'آخر 7 أيام',p_month:'هذا الشهر',p_3m:'آخر 3 أشهر',p_all:'الكل',p_custom:'فترة مخصصة',from_d:'من',to_d:'إلى',type:'النوع',ty_booking:'الحجوزات',ty_meal:'الوجبات',all_stations:'كل المحطات',reset:'مسح المرشحات',all_periods:'كل الفترات',
+ rep_title:'التقارير',pdf:'تحميل PDF',excel:'تحميل Excel',xl_done:'تم تنزيل ملف Excel',xl_wait:'جاري تجهيز ملف Excel، حاول بعد لحظات',xl_summary:'الملخص',xl_table:'التفاصيل',hi_pub:'أهلًا بك، وين وجهتك اليوم؟',need_login:'سجّل دخولك أولاً عشان تكمل',period:'الفترة',p_today:'اليوم',p_7d:'آخر 7 أيام',p_month:'هذا الشهر',p_3m:'آخر 3 أشهر',p_all:'الكل',p_custom:'فترة مخصصة',from_d:'من',to_d:'إلى',type:'النوع',ty_booking:'الحجوزات',ty_meal:'الوجبات',all_stations:'كل المحطات',reset:'مسح المرشحات',all_periods:'كل الفترات',
  by_day:'حسب الأيام',by_month:'حسب الأشهر',report_of:'راحة ضيف · تقرير {0}',issued:'تاريخ الإصدار: {0}',
  rc_s:'ميزانية حملتك ومصروف الوجبات حسب الوجبة والمحطة.',ro_s:'أرباح وخسائر محطتك، والخدمات والوجبات الأكثر طلبًا، ورضا العملاء.',ra_s:'أرباح المنصة وخسائرها وميزانيتها، والمحطات والمدن والباقات والتقييمات.',
  k_total_budget:'الميزانية الكلية',k_tb_n:'الرصيد + كل ما صُرف',k_left:'المتبقي',k_spent_p:'المصروف في الفترة',k_orders_n:'{0} طلب',k_waste:'الخسائر (هدر)',k_waste_n:'وجبات قال الضيوف ما يبونها',spent_of:'صُرف {0} من {1}',
@@ -549,7 +556,7 @@ en:{
  ok_plan:'{0} plan activated',ok_loc:'Arrival times updated for your location',ok_crowd:'Crowd level updated',ok_profile:'Your details are saved',ok_comm:'Commission rates saved',ok_signup:'Account created. Welcome, {0}',ok_login:'Welcome {0} · {1}',ok_campaign_order:'Order confirmed, {0} charged',
  e_people:'Enter a whole number of people, 1 or more',e_qty:'Enter a whole quantity, 1 or more',e_comment:'Write your comment first',e_balance:'Not enough balance for this order',e_no_station:'No stop with a restaurant is available',e_name:'Enter a name first',e_generic:'Couldn’t save the change. Try again.',e_net:'Couldn’t reach the server. Check your connection.',e_noapi:'The server isn’t deployed yet (no /api).',
  pdf_tip:'Choose “Save as PDF” in the print window',
- rep_title:'Reports',pdf:'Download PDF',period:'Period',p_today:'Today',p_7d:'Last 7 days',p_month:'This month',p_3m:'Last 3 months',p_all:'All time',p_custom:'Custom range',from_d:'From',to_d:'To',type:'Type',ty_booking:'Bookings',ty_meal:'Meals',all_stations:'All stops',reset:'Clear filters',all_periods:'All time',
+ rep_title:'Reports',pdf:'Download PDF',excel:'Download Excel',xl_done:'Excel file downloaded',xl_wait:'Preparing Excel, try again in a moment',xl_summary:'Summary',xl_table:'Details',hi_pub:'Welcome, where are you heading today?',need_login:'Sign in first to continue',period:'Period',p_today:'Today',p_7d:'Last 7 days',p_month:'This month',p_3m:'Last 3 months',p_all:'All time',p_custom:'Custom range',from_d:'From',to_d:'To',type:'Type',ty_booking:'Bookings',ty_meal:'Meals',all_stations:'All stops',reset:'Clear filters',all_periods:'All time',
  by_day:'By day',by_month:'By month',report_of:'Rahat Dayf · {0} report',issued:'Issued: {0}',
  rc_s:'Your campaign budget and meal spending by meal and stop.',ro_s:'Your stop’s profit and loss, top services and meals, and guest satisfaction.',ra_s:'Platform profit, loss and budget, plus stops, cities, plans and ratings.',
  k_total_budget:'Total budget',k_tb_n:'Balance + everything spent',k_left:'Remaining',k_spent_p:'Spent in period',k_orders_n:'{0} orders',k_waste:'Losses (waste)',k_waste_n:'Meals guests said they don’t want',spent_of:'{0} spent of {1}',
@@ -672,7 +679,7 @@ const S={session:null,view:null,comm:8,mcomm:10,stations:[],accounts:[],bookings
 let MEALS=[],REWARDS=[],TYPE_ID={},READY=false,LOAD_ERR=null,BUSY=false;
 const sessionFromToken=()=>{S.session=TOKEN?+String(TOKEN).split('.')[0]||null:null};
 sessionFromToken();
-let AUTH='login',PICK='user',CAT='الكل',SEARCH='',DETAIL=null,MODAL=null,TICKET=null,BILL='monthly',GEO=null,QS='',MORE=false,DRAWER=false,PICKMEAL=null,OQTY=50;
+let PUB='stations',GLOC='haram',AUTH='login',PICK='user',CAT='الكل',SEARCH='',DETAIL=null,MODAL=null,TICKET=null,BILL='monthly',GEO=null,QS='',MORE=false,DRAWER=false,PICKMEAL=null,OQTY=50;
 const acc=id=>S.accounts.find(a=>a.id===id);
 const me=()=>acc(S.session);
 const ST=id=>S.stations.find(s=>s.id===id);
@@ -686,7 +693,7 @@ const avg=id=>{const l=reviewsOf(id);return l.length?l.reduce((a,r)=>a+r.stars,0
 const starStr=n=>'★'.repeat(Math.round(n))+'☆'.repeat(5-Math.round(n));
 const visible=()=>S.stations.filter(s=>s.on);
 const locKey=(lat,lng)=>Object.keys(LOCS).find(k=>Math.abs(LOCS[k][1]-lat)<.001&&Math.abs(LOCS[k][2]-lng)<.001)||'haram';
-const here=()=>GEO||LOCS[(me()&&me().loc)||'haram'].slice(1);
+const here=()=>GEO||LOCS[(me()&&me().loc)||GLOC||'haram'].slice(1);
 function eta(s){
   let km;
   if(s.lat!=null&&s.lng!=null){const [a,b]=here(),R=Math.PI/180;
@@ -756,7 +763,7 @@ const toolBtns=(cls='')=>`<button class="icon-btn ${cls}" data-a="lang" title="$
 
 /* ================= تسجيل الدخول / تسجيل جديد ================= */
 function inputFor(f,pre){return `<label>${t(f[1])}<input id="${pre}-${f[0]}"${f[2]?` type="${f[2]}"`:''}${f[0]==='name'||f[0]==='email'?' required':''}${f[2]==='tel'?' inputmode="tel"':''}${f[2]==='email'?' dir="ltr"':''}></label>`}
-function authView(){
+function authView(inShell){
   const n=S.stations.length,cities=new Set(S.stations.map(s=>s.city)).size,all=S.reviews.length?S.reviews.reduce((a,r)=>a+r.stars,0)/S.reviews.length:0;
   const art=`<section class="auth-art">
     <div class="brandline"><img src="${LOGO}" alt=""><span>${t('app')}</span></div>
@@ -785,10 +792,19 @@ function authView(){
     </form>
     <p class="switch-line">${t('have_account')} <button type="button" class="link" data-a="auth" data-v="login">${t('login')}</button></p>`;
   }
-  return `<div class="auth">${art}<section class="auth-side"><div class="auth-tools">${toolBtns()}</div><div class="auth-form">${form}</div></section></div>`;
+  return `<div class="auth${inShell?' in-shell':''}">${art}<section class="auth-side">${inShell?'':`<div class="auth-tools">${toolBtns()}</div>`}<div class="auth-form">${form}</div></section></div>`;
 }
 
 /* ================= الهياكل ================= */
+const PUB_TABS=[['stations','t_home','home'],['login','login','user'],['signup','signup','plus']];
+function publicShell(body){
+  return `<header class="bar"><div class="in">
+      <div class="brand"><img src="${LOGO}" alt=""><span>${t('app')}</span></div><div class="sp"></div>
+      <div style="display:flex;gap:8px">${toolBtns('on-dark')}</div>
+    </div></header>
+    <nav class="tabs pub-tabs" aria-label="${t('menu')}"><div class="in">${PUB_TABS.map(x=>`<button class="tab" data-a="pub" data-v="${x[0]}"${PUB===x[0]?' aria-current="page"':''}>${ic(x[2])}<span>${t(x[1])}</span></button>`).join('')}</div></nav>
+    <main class="in guest">${body}</main>`;
+}
 function guestShell(body){
   const m=me(),tabs=ROLES.user.tabs;
   return `<header class="bar"><div class="in">
@@ -849,9 +865,9 @@ function storeCard(s){
 function filtered(){const q=SEARCH.trim();return visible().filter(s=>(CAT==='الكل'||(CAT==='مطعم'?hasMeals(s):s.sv.includes(CAT)))&&(!q||(s.name+s.area+s.city+tr(s.city)).toLowerCase().includes(q.toLowerCase()))).sort((a,b)=>eta(a).min-eta(b).min)}
 function resultsHTML(){const L=filtered();return L.length?`<div class="grid">${L.map(storeCard).join('')}</div>`:empty('search',t('no_match'))}
 function homeView(){
-  const m=me(),cats=['الكل',...['مواقف','استراحة','مطعم','مصلى','دورات مياه','صيانة حافلات','غرف','شقق'].filter(k=>visible().some(s=>k==='مطعم'?hasMeals(s):s.sv.includes(k)))];
+  const m=me()||{name:'',loc:GLOC},cats=['الكل',...['مواقف','استراحة','مطعم','مصلى','دورات مياه','صيانة حافلات','غرف','شقق'].filter(k=>visible().some(s=>k==='مطعم'?hasMeals(s):s.sv.includes(k)))];
   return (TICKET?`<div class="notice">${ic('check')}<span style="flex:1">${TICKET}</span><button class="btn sm" data-a="tab" data-v="bookings">${t('show_ticket')}</button></div>`:'')+
-  `<section class="hero"><h1>${t('hi',esc(m.name))}</h1>
+  `<section class="hero"><h1>${me()?t('hi',esc(m.name)):t('hi_pub')}</h1>
     <label class="loc">${ic('pin')} ${t('your_loc')} ${GEO?`<b>${t('from_device')}</b>`:`<select id="u-loc">${Object.keys(LOCS).map(k=>`<option value="${k}"${m.loc===k?' selected':''}>${tr(LOCS[k][0])}</option>`).join('')}</select>`}</label>
     <div class="search">${ic('search')}<input id="q" type="search" placeholder="${t('search_ph')}" value="${esc(SEARCH)}" aria-label="${t('search')}"></div></section>
   <div class="cats" role="group">${cats.map(c=>`<button class="cat" data-a="cat" data-v="${c}" aria-pressed="${CAT===c}"><i><svg viewBox="0 0 24 24" aria-hidden="true">${SV_ICON[c]}</svg></i>${tr(c)}</button>`).join('')}</div>
@@ -1068,7 +1084,7 @@ function repHead(sub){
   const range=r.start?`${r.start.toLocaleDateString(LOC())} – ${new Date(r.end-DAY).toLocaleDateString(LOC())}`:t('all_periods');
   return `<div class="print-only print-head"><div><b>${t('report_of',roleName(m.role))}</b><span>${esc(m.name)}${m.role==='owner'?' · '+esc(stName(m.sid)):''}</span></div>
       <div><span>${t('period')}: ${t('p_'+FIN.period)} (${range})${m.role!=='campaign'?' · '+t('type')+': '+typ:''}${m.role!=='owner'?' · '+t('station')+': '+esc(st):''}</span><span>${t('issued',new Date().toLocaleString(LOC(),{dateStyle:'medium',timeStyle:'short'}))}</span></div></div>`+
-    pageHead(t('rep_title'),sub,`<button class="btn no-print" data-a="pdf">${ic('down')} ${t('pdf')}</button>`);
+    pageHead(t('rep_title'),sub,`<div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-a="pdf">${ic('down')} ${t('pdf')}</button><button class="btn" data-a="xlsx">${ic('down')} ${t('excel')}</button></div>`);
 }
 function ratingBlock(L){
   const n=L.length,a=n?L.reduce((x,r)=>x+r.stars,0)/n:0,dist=[5,4,3,2,1].map(s=>[s,L.filter(r=>r.stars===s).length]),mx=Math.max(1,...dist.map(d=>d[1]));
@@ -1194,12 +1210,17 @@ function render(){
   const app=$('#app'),y=window.scrollY,focusId=document.activeElement&&document.activeElement.id;
   if(LOAD_ERR){app.innerHTML=stateView('err');return}
   if(!READY){app.innerHTML=stateView('load');return}
-  if(!me()){S.session=null;TOKEN=null;keepToken();app.innerHTML=authView()+(MODAL?'':'');return}
+  if(!me()){
+    S.session=null;TOKEN=null;keepToken();MODAL=null;DRAWER=false;
+    if(PUB!=='stations')AUTH=PUB;
+    app.innerHTML=publicShell(PUB==='stations'?(DETAIL!=null&&ST(DETAIL)?stationPage():homeView()):authView(true));
+  }else{
   const m=me(),tabs=ROLES[m.role].tabs;
   if(!tabs.some(x=>x[0]===S.view))S.view=tabs[0][0];
   if(navItems(S.view))markSeen(S.view);
   const body=VIEWS[m.role][S.view]();
   app.innerHTML=(m.role==='user'?guestShell(body):staffShell(body))+(DRAWER?drawerView():'')+(MODAL?dialogView():'');
+  }
   if($('#m-q'))mealTotal();
   if($('#b-total'))bookTotal();
   const qr=$('#qr');if(qr){try{if(window.QRCode)new QRCode(qr,{text:qr.dataset.code,width:116,height:116,correctLevel:QRCode.CorrectLevel.M});else qr.innerHTML=`<b class="num" style="color:#13302a;font-size:.8rem;text-align:center">${esc(qr.dataset.code)}</b>`}catch(e){}}
@@ -1211,20 +1232,62 @@ function bookTotal(){const el=$('#b-total');if(!el)return;const k=$('#b-type').v
 function mealTotal(){const m=ML(+$('#m-meal').value),n=+$('#m-q').value||0;$('#m-total').textContent=money(m.p*n);$('#m-alg').innerHTML=alg(m.id)}
 function orderTotal(){const ml=ML(PICKMEAL)||MEALS[0],n=+$('#o-q').value||0,tot=ml.p*n,w=me().wallet;OQTY=n;$('#o-qv').textContent=n;$('#o-total').textContent=money(tot);const a=$('#o-after');a.textContent=money(w-tot);a.style.color=w-tot<0?'var(--bad)':'var(--ok)'}
 
+/* ================= تصدير التقارير إلى Excel ================= */
+function cellVal(td){
+  const x=td.textContent.replace(/\s+/g,' ').trim();
+  const n=x.replace(/[,\s]/g,'').replace(/−/g,'-').replace(/(ر\.س|SAR|ريال|★|%)$/,'');
+  return /^-?\d+(\.\d+)?$/.test(n)?+n:x;
+}
+function exportExcel(){
+  const m=me(),root=$('main');if(!root)return;
+  if(!window.XLSX){toast(t('xl_wait'));return}
+  const title=t('report_of',roleName(m.role)),wb=XLSX.utils.book_new(),used=new Set();
+  wb.Workbook={Views:[{RTL:!isEN()}]};
+  const add=(name,aoa)=>{
+    let n=String(name).replace(/[\[\]:*?\/\\]/g,' ').trim().slice(0,31)||'Sheet',b=n,i=2;
+    while(used.has(n)){n=(b.slice(0,27)+' '+i++)}used.add(n);
+    const ws=XLSX.utils.aoa_to_sheet(aoa);
+    const w=[];aoa.forEach(r=>r.forEach((v,j)=>{w[j]=Math.max(w[j]||8,Math.min(50,String(v??'').length+2))}));
+    ws['!cols']=w.map(x=>({wch:x}));
+    if(!isEN())ws['!RTL']=true;
+    XLSX.utils.book_append_sheet(wb,ws,n);
+  };
+  // الملخص: بيانات التقرير + المؤشرات
+  const info=[[title]];
+  root.querySelectorAll('.print-head span').forEach(s=>info.push([s.textContent.trim()]));
+  info.push([]);
+  root.querySelectorAll('.kpi').forEach(k=>{const l=k.querySelector('span:not(.ico)'),v=k.querySelector('b'),n=k.querySelector('small');
+    if(l&&v)info.push([l.textContent.trim(),cellVal(v),n?n.textContent.trim():''])});
+  add(t('xl_summary'),info);
+  // كل جدول في ورقة باسم القسم
+  let cur='';
+  root.querySelectorAll('.rep-head h2, .table table').forEach(el=>{
+    if(el.tagName==='H2'){cur=el.textContent.trim();return}
+    const rows=[...el.querySelectorAll('tr')].filter(tr=>!tr.querySelector('td.empty'));
+    const aoa=rows.map(tr=>[...tr.children].map(c=>c.tagName==='TH'?c.textContent.trim():cellVal(c)));
+    const keep=aoa[0]?aoa[0].map((h,j)=>h!==''||aoa.slice(1).some(r=>r[j]!=='')):[];
+    add(cur||t('xl_table'),aoa.map(r=>r.filter((_,j)=>keep[j])));cur='';
+  });
+  XLSX.writeFile(wb,title+' - '+new Date().toLocaleDateString('en-CA')+'.xlsx');
+  toast(t('xl_done'));
+}
+
 /* ================= الأحداث ================= */
 document.addEventListener('click',async e=>{
   const el=e.target.closest('[data-a]');if(!el||el.tagName==='SELECT'||BUSY)return;
   const a=el.dataset.a,v=el.dataset.v,m=me();
   if((a==='backdrop'||a==='drawer-bd')&&e.target!==el)return;
+  if(!m&&['book','meal','review'].includes(a)){PUB='login';AUTH='login';window.scrollTo(0,0);render();toast(t('need_login'));return}
   switch(a){
+    case 'pub':PUB=v;if(v!=='stations')AUTH=v;else DETAIL=null;window.scrollTo(0,0);break;
     case 'lang':LANG=isEN()?'ar':'en';try{localStorage.setItem('rahat_lang',LANG)}catch(x){}KEEP_SCROLL=true;break;
     case 'theme':{const nx=themeNow()==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',nx);try{localStorage.setItem('rahat_theme',nx)}catch(x){}KEEP_SCROLL=true;break}
     case 'retry':LOAD_ERR=null;READY=false;render();start();return;
-    case 'auth':AUTH=v;break;
+    case 'auth':AUTH=v;PUB=v;break;
     case 'pick':PICK=v;break;
     case 'pw':{const inp=el.parentElement.querySelector('input');inp.type=inp.type==='password'?'text':'password';return}
     case 'demo':{const mm=$('#l-mail'),pw=$('#l-pass');mm.value=v;pw.value='1234';$('#login').requestSubmit();return}
-    case 'logout':DRAWER=false;S.session=null;TOKEN=null;keepToken();MODAL=null;TICKET=null;DETAIL=null;AUTH='login';break;
+    case 'logout':DRAWER=false;S.session=null;TOKEN=null;keepToken();MODAL=null;TICKET=null;DETAIL=null;AUTH='login';PUB='stations';S.view=null;break;
     case 'tab':S.view=v;MODAL=null;DRAWER=false;TICKET=null;DETAIL=null;QS='';window.scrollTo(0,0);break;
     case 'more':MODAL={type:'more'};break;
     case 'drawer':DRAWER=!DRAWER;KEEP_SCROLL=true;break;
@@ -1257,6 +1320,7 @@ document.addEventListener('click',async e=>{
     case 'bill':BILL=v;KEEP_SCROLL=true;break;
     case 'subscribe':return act(()=>api('subscribe',{plan:v,bill:BILL}),t('ok_plan',tr(PLANS[v].name)));
     case 'fin-reset':Object.assign(FIN,{period:'month',from:'',to:'',type:'all',sid:'all'});KEEP_SCROLL=true;break;
+    case 'xlsx':exportExcel();return;
     case 'pdf':{const old=document.title;document.title=t('report_of',roleName(m.role))+' - '+new Date().toLocaleDateString('en-CA');toast(t('pdf_tip'));setTimeout(()=>{try{window.print()}catch(x){}document.title=old},300);return}
     default:return;
   }
@@ -1265,6 +1329,7 @@ document.addEventListener('click',async e=>{
 document.addEventListener('change',e=>{
   const el=e.target;
   if(el.dataset.f){FIN[el.dataset.f]=el.value;if(el.dataset.f==='period'&&el.value==='custom'&&!FIN.from){const d=new Date();FIN.from=new Date(d.getFullYear(),d.getMonth(),1).toLocaleDateString('en-CA');FIN.to=d.toLocaleDateString('en-CA')}KEEP_SCROLL=true;render();return}
+  if(el.id==='u-loc'&&!me()){GLOC=el.value;KEEP_SCROLL=true;render();return}
   if(el.id==='u-loc'){const L=LOCS[el.value];act(()=>api('loc',{lat:L[1],lng:L[2]}),t('ok_loc'))}
 });
 document.addEventListener('input',e=>{
@@ -1287,7 +1352,7 @@ document.addEventListener('submit',async e=>{
     if(f==='login'){p.email=$('#l-mail').value;p.pass=$('#l-pass').value}
     else{p.role=PICK;FIELDS[PICK].forEach(x=>p[x[0]]=$('#s-'+x[0]).value.trim());p.pass=$('#s-pass').value;if(PICK==='user')p.cid=$('#s-cid').value;if(PICK==='owner'&&$('#s-sid'))p.sid=$('#s-sid').value}
     const r=await act(async()=>{const j=await api(f,p);TOKEN=j.token;keepToken();sessionFromToken();return j});
-    if(r&&me()){const u=me();S.view=ROLES[u.role].tabs[0][0];AUTH='login';render();toast(f==='signup'?t('ok_signup',u.name):t('ok_login',u.name,roleName(u.role)))}
+    if(r&&me()){const u=me();S.view=ROLES[u.role].tabs[0][0];AUTH='login';PUB='stations';if(u.role!=='user')DETAIL=null;render();toast(f==='signup'?t('ok_signup',u.name):t('ok_login',u.name,roleName(u.role)))}
     return;
   }
   if(f==='book'){
