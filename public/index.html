@@ -260,6 +260,19 @@ main.guest{padding-block:24px 72px;display:grid;gap:18px}main.guest>*{min-width:
 @media (max-width:900px){.tabs.pub-tabs .tab{flex:1;justify-content:center;padding:8px 6px;font-size:.85rem}}
 
 
+/* ================= قائمة الزائر الجانبية ================= */
+.pub-burger{width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;display:grid;place-items:center;cursor:pointer}
+.pub-burger:hover{background:rgba(255,255,255,.16)}
+.pub-menu .sv-ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.08);flex:none}
+.pub-menu .sv-ic svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pub-menu .nav{gap:2px}
+.pub-menu .nav button small{display:block;font-weight:500;font-size:.76rem;color:#9fc4b7}
+.pub-menu .menu-sec{font-size:.74rem;color:#9fc4b7;font-weight:700;padding:10px 12px 4px}
+.pub-menu .login-btn{width:100%;padding:13px;font-size:1rem}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:var(--surface2);border:1px solid var(--line);border-radius:14px}
+.seg button{border:0;background:none;padding:10px;border-radius:10px;font-weight:700;color:var(--muted);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--accent);box-shadow:var(--shadow)}
+
 /* ================= صفحة الهبوط (الزائر) ================= */
 .pub-bar{position:relative;z-index:30;background:var(--brand);color:#fff}
 .pub-bar .in{display:flex;align-items:center;gap:14px;padding-block:12px;flex-wrap:wrap}
@@ -911,6 +924,7 @@ function authView(inShell){
     <div class="auth-head"><h1>${t('auth_h1')}</h1><p class="lead">${t('auth_lead')}</p></div>
     <div class="auth-stats"><div><b class="num">${n||19}</b><span>${t('st_stations')}</span></div><div><b class="num">${cities||3}</b><span>${t('st_cities')}</span></div><div><b class="num">${all?all.toFixed(1):'4.4'} ★</b><span>${t('st_rating')}</span></div></div>
   </section>`;
+  const seg=`<div class="seg" role="group"><button type="button" data-a="auth" data-v="login" aria-pressed="${AUTH==='login'}">${t('login')}</button><button type="button" data-a="auth" data-v="signup" aria-pressed="${AUTH!=='login'}">${t('signup')}</button></div>`;
   let form;
   if(AUTH==='login'){
     form=`<div class="title"><h2>${t('welcome_back')}</h2><p>${t('login_sub')}</p></div>
@@ -933,7 +947,7 @@ function authView(inShell){
     </form>
     <p class="switch-line">${t('have_account')} <button type="button" class="link" data-a="auth" data-v="login">${t('login')}</button></p>`;
   }
-  return `<div class="auth${inShell?' in-shell':''}">${art}<section class="auth-side">${inShell?'':`<div class="auth-tools">${toolBtns()}</div>`}<div class="auth-form">${form}</div></section></div>`;
+  return `<div class="auth${inShell?' in-shell':''}">${art}<section class="auth-side">${inShell?'':`<div class="auth-tools">${toolBtns()}</div>`}<div class="auth-form">${seg}${form}</div></section></div>`;
 }
 
 
@@ -953,7 +967,7 @@ ar:{eyebrow:'محطات الطريق لضيوف الرحمن · متاح الآ�
  v_k:'شوف بنفسك',v_h:'جولة سريعة داخل راحة ضيف',v_p:'دقيقتين تعرّفك على التجربة كاملة.',
  b_k:'المحطات',b_h:'المحطات القريبة منك الآن',b_p:'تصفّح بحرية، وسجّل دخولك لما تبغى تحجز.',
  q_k:'آراء الضيوف',q_h:'ناس جرّبوها قبلك',
- fin_h:'جاهز لرحلة أريح؟',fin_p:'انضم الآن مجانًا، وخلّ الطريق علينا.',have:'عندي حساب',rights:'جميع الحقوق محفوظة'},
+ fin_h:'جاهز لرحلة أريح؟',fin_p:'انضم الآن مجانًا، وخلّ الطريق علينا.',have:'عندي حساب',rights:'جميع الحقوق محفوظة',m_svc:'الخدمات المتوفرة',m_all:'كل المحطات',m_all_s:'الأقرب لك أولاً',m_n:'{0} محطة',m_main:'القائمة'},
 en:{eyebrow:'Rest stops for pilgrims on the road · Live now',start:'Get started free',browse:'Browse stops',tr1:'Free for guests',tr2:'Instant QR ticket',tr3:'Arabic & English',
  s_st:'Stops on the road',s_ct:'Cities',s_rt:'Average rating',s_rv:'Real reviews',live:'LIVE',arrive:'You arrive in',min:'min',occ:'Occupancy now',
  light:'Light',busy:'Busy',ticket:'Booking ticket',confirmed:'Booking confirmed',pts:'+10 loyalty points',
@@ -968,7 +982,7 @@ en:{eyebrow:'Rest stops for pilgrims on the road · Live now',start:'Get started
  v_k:'See it yourself',v_h:'A quick tour of Rahat Dayf',v_p:'Two minutes to see the whole experience.',
  b_k:'Stops',b_h:'Stops near you right now',b_p:'Browse freely, and sign in when you want to book.',
  q_k:'Guest reviews',q_h:'People who tried it before you',
- fin_h:'Ready for an easier trip?',fin_p:'Join free now and leave the road to us.',have:'I have an account',rights:'All rights reserved'}};
+ fin_h:'Ready for an easier trip?',fin_p:'Join free now and leave the road to us.',have:'I have an account',rights:'All rights reserved',m_svc:'Available services',m_all:'All stops',m_all_s:'Nearest first',m_n:'{0} stops',m_main:'Menu'}};
 const lp=k=>LPT[isEN()?'en':'ar'][k];
 let SEEN_REVEAL=new Set(),COUNTED=false;
 function qrMini(seed){let x=seed*9301+49297,o='';for(let i=0;i<81;i++){const r=Math.floor(i/9),c=i%9,fin=(r<3&&c<3)||(r<3&&c>5)||(r>5&&c<3);
@@ -1059,11 +1073,24 @@ function initLanding(){
 const PUB_TABS=[['stations','t_home','home'],['login','login','user'],['signup','signup','plus']];
 function publicShell(body,landing){
   return `<header class="pub-bar"><div class="in">
-      <div class="brand"><img src="${LOGO}" alt=""><span>${t('app')}</span></div>
-      <nav class="pub-nav" aria-label="${t('menu')}">${PUB_TABS.map(x=>`<button class="tab" data-a="pub" data-v="${x[0]}"${PUB===x[0]?' aria-current="page"':''}>${ic(x[2])}<span>${t(x[1])}</span></button>`).join('')}</nav>
+      <button class="pub-burger" data-a="drawer" aria-label="${t('menu')}" aria-expanded="${DRAWER}">${ic('menu')}</button>
+      <div class="brand" data-a="pub" data-v="stations" style="cursor:pointer"><img src="${LOGO}" alt=""><span>${t('app')}</span></div>
       <div class="tools">${toolBtns('on-dark')}</div>
     </div></header>
     ${landing?`<main class="landing">${body}</main>`:`<main class="in guest">${body}</main>`}`;
+}
+function pubMenu(){
+  const cats=['الكل',...['مواقف','استراحة','مطعم','مصلى','دورات مياه','صيانة حافلات','غرف','شقق'].filter(k=>visible().some(s=>k==='مطعم'?hasMeals(s):s.sv.includes(k)))];
+  const cnt=k=>k==='الكل'?visible().length:visible().filter(s=>k==='مطعم'?hasMeals(s):s.sv.includes(k)).length;
+  return `<div class="drawer-bd" data-a="drawer-bd"><aside class="rail drawer pub-menu" role="dialog" aria-modal="true" aria-label="${t('menu')}">
+    <div class="brandline"><img src="${LOGO}" alt=""><span style="flex:1">${t('app')}</span><button class="icon-btn on-dark" data-a="drawer" aria-label="${t('close')}">${ic('x')}</button></div>
+    <nav class="nav" aria-label="${t('menu')}">
+      <button data-a="pub" data-v="stations"${PUB==='stations'&&DETAIL==null?' aria-current="page"':''}><span class="sv-ic">${ic('home')}</span><span>${t('t_home')}</span></button>
+      <div class="menu-sec">${lp('m_svc')}</div>
+      ${cats.map(c=>`<button data-a="svc" data-v="${c}"><span class="sv-ic"><svg viewBox="0 0 24 24" aria-hidden="true">${SV_ICON[c]}</svg></span><span>${c==='الكل'?lp('m_all'):tr(c)}<small>${c==='الكل'?lp('m_all_s'):lp('m_n').replace('{0}',cnt(c))}</small></span></button>`).join('')}
+    </nav>
+    <div class="rail-foot"><button class="btn login-btn" data-a="pub" data-v="login">${ic('user')} ${t('login')}</button></div>
+  </aside></div>`;
 }
 function guestShell(body){
   const m=me(),tabs=ROLES.user.tabs;
@@ -1471,10 +1498,10 @@ function render(){
   if(LOAD_ERR){app.innerHTML=stateView('err');return}
   if(!READY){app.innerHTML=stateView('load');return}
   if(!me()){
-    S.session=null;TOKEN=null;keepToken();MODAL=null;DRAWER=false;
+    S.session=null;TOKEN=null;keepToken();MODAL=null;
     if(PUB!=='stations')AUTH=PUB;
     const land=PUB==='stations'&&!(DETAIL!=null&&ST(DETAIL));
-    app.innerHTML=publicShell(PUB==='stations'?(land?landingView():stationPage()):authView(true),land);
+    app.innerHTML=publicShell(PUB==='stations'?(land?landingView():stationPage()):authView(true),land)+(DRAWER?pubMenu():'');
     if(land)initLanding();
   }else{
   const m=me(),tabs=ROLES[m.role].tabs;
@@ -1543,7 +1570,8 @@ document.addEventListener('click',async e=>{
   switch(a){
     case 'join':PICK=v;PUB='signup';AUTH='signup';window.scrollTo(0,0);break;
     case 'lp-browse':{const b=document.getElementById('lp-browse');if(b)b.scrollIntoView({behavior:'smooth'});return}
-    case 'pub':PUB=v;if(v!=='stations')AUTH=v;else DETAIL=null;window.scrollTo(0,0);break;
+    case 'svc':{PUB='stations';DETAIL=null;CAT=v;DRAWER=false;render();const b=document.getElementById('lp-browse');if(b)b.scrollIntoView({behavior:'smooth'});return}
+    case 'pub':DRAWER=false;PUB=v;if(v!=='stations')AUTH=v;else DETAIL=null;window.scrollTo(0,0);break;
     case 'lang':LANG=isEN()?'ar':'en';try{localStorage.setItem('rahat_lang',LANG)}catch(x){}KEEP_SCROLL=true;break;
     case 'theme':{const nx=themeNow()==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',nx);try{localStorage.setItem('rahat_theme',nx)}catch(x){}KEEP_SCROLL=true;break}
     case 'retry':LOAD_ERR=null;READY=false;render();start();return;
